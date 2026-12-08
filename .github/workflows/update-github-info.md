@@ -3,9 +3,9 @@ name: update-github-info
 description: Propose practical, sourced updates to the GitHub Info page for Mona's review.
 intent: Keep the GitHub Info page useful and current with concise, verified guidance for developers.
 on:
-  schedule:
-    - cron: "0 9 * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"
 permissions:
   contents: read
   pull-requests: read
@@ -25,7 +25,9 @@ safe-outputs:
     allowed-files:
       - site/content/github-info.md
     base-branch: main
-    draft: false
+    title-prefix: "[mona] "
+    draft: true
+    fallback-as-issue: false
 ---
 
 # Update GitHub Info
